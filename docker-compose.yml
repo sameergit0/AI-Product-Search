@@ -1,0 +1,10 @@
+#docker-compose up --build -d
+version: "3.3"
+services:
+  app:
+    build: .
+    container_name: my_app
+    ports:
+      - "9200:8000"   # Host:Container
+    command: sh -c "cron -f & uvicorn app:app --host 0.0.0.0 --port 8000"
+    restart: always

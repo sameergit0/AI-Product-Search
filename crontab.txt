@@ -1,0 +1,2 @@
+# Run func.py every day at midnight
+0 0 * * * root python /app/func.py >> /var/log/cron.log 2>&1
